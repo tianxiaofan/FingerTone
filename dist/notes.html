@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>随机识音 · 指尖 FingerTone</title>
+<link rel="stylesheet" href="base.css">
+<header><a class="brand" href="index.html" aria-label="指尖首页"><svg viewBox="0 0 48 48" width="42" aria-hidden="true"><path fill="#2861e5" d="M4 9Q19 -1 39 6C52 10 40 35 28 44C17 52-6 16 4 9"/><path fill="none" stroke="white" stroke-width="3.1" stroke-linecap="round" d="M11 19v5m6-10v14m6-18v23m6-17v11m6-10v5"/></svg>指尖 <span>FingerTone</span></a><a href="index.html">返回首页</a></header>
+<main class="tool">
+<h1>随机识音</h1>
+<p>C 大调 · 第一把位。看唱名弹出对应的音，或直接点选指板作答。</p>
+<section class="panel">
+<div class="row"><b id="counter"></b><button id="reset">重新出题</button></div>
+<progress id="progress" max="100" value="0" aria-label="练习进度"></progress>
+<div><h2 id="target" class="display"></h2><p class="readout" id="note"></p></div>
+<div class="row"><button id="listen">听示范</button><button id="help">查看按法</button><button class="primary" id="mic">开启麦克风</button></div>
+<p id="hint" hidden></p>
+<div id="board"></div>
+<div><p id="result" role="status" class="readout">请选择弦和品位</p><p id="info" class="muted">麦克风仅在本机分析，不上传声音。</p></div>
+<style>
+#board{width:min(100%,540px);display:grid;grid-template-columns:3em repeat(4,1fr);gap:4px;align-items:center;color:var(--dim)}
+#board button{border:0;border-radius:6px;display:grid;place-items:center;padding:0;background:linear-gradient(transparent 48%,#94a6be 48% 52%,transparent 52%),#f4f7fb}
+#board button:hover,#board button.active{background:#c4d9ff}
+#board button:after{content:"";width:11px;height:11px;border-radius:50%;background:#8da3bf}
+#board button.active:after{background:var(--blue);width:20px;height:20px}
+</style>
+</section>
+</main>
+<script src="music.js"></script><script src="audio.js"></script><script src="notes.js"></script></html>

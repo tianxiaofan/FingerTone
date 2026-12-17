@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>大调指板 · 指尖 FingerTone</title>
+<link rel="stylesheet" href="base.css">
+<header><a class="brand" href="index.html" aria-label="指尖首页"><svg viewBox="0 0 48 48" width="42" aria-hidden="true"><path fill="#2861e5" d="M4 9Q19 -1 39 6C52 10 40 35 28 44C17 52-6 16 4 9"/><path fill="none" stroke="white" stroke-width="3.1" stroke-linecap="round" d="M11 19v5m6-10v14m6-18v23m6-17v11m6-10v5"/></svg>指尖 <span>FingerTone</span></a><a href="index.html">返回首页</a></header>
+<main class="tool">
+<h1>大调指板</h1>
+<p>从主音出发，依次走「全、全、半、全、全、全、半」。一品就是一个半音。</p>
+<section class="panel">
+<div class="row"><select id="key" aria-label="选择大调"></select><button id="label">切换到简谱</button><button class="primary" id="play">播放音阶</button></div>
+<div id="series"></div><div id="neck"></div>
+<p id="detail" class="readout" role="status"></p>
+<p class="muted">上方是 1 弦，0 代表空弦。蓝色是主音，点击任意音试听。每个大调都沿用相同的音程规律，只是起点不同。</p>
+<style>
+#neck,#series{display:grid;width:100%;gap:3px;align-items:center}
+#neck{grid-template-columns:2.6em repeat(9,1fr);background:#f3f7fd;padding:10px 6px;border-radius:14px}
+#series{grid-template-columns:repeat(8,1fr)}
+#neck button,#series button{font-size:1rem;padding:4px 0;min-height:44px;border:none}
+#neck button{color:#164b9c;background:#d9e9ff}
+#neck .root,#series .active,#neck button:hover{background:#245ede;color:white}
+#neck i{height:2px;background:#b9c9df}
+#series span{display:block;font-size:.87rem;margin-top:4px}
+@media(max-width:540px){#neck,#series{gap:2px}#neck{grid-template-columns:28px repeat(9,1fr);padding:6px 2px}#neck button,#series button{font-size:.88rem;border-radius:6px}#series span,#neck small{font-size:.78rem}.panel{padding:14px}}
+</style>
+</section>
+</main>
+<script src="music.js"></script><script src="audio.js"></script><script src="scales.js"></script></html>

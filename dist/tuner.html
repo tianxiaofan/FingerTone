@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>标准调音器 · 指尖 FingerTone</title>
+<link rel="stylesheet" href="base.css">
+<header><a class="brand" href="index.html" aria-label="指尖首页"><svg viewBox="0 0 48 48" width="42" aria-hidden="true"><path fill="#2861e5" d="M4 9Q19 -1 39 6C52 10 40 35 28 44C17 52-6 16 4 9"/><path fill="none" stroke="white" stroke-width="3.1" stroke-linecap="round" d="M11 19v5m6-10v14m6-18v23m6-17v11m6-10v5"/></svg>指尖 <span>FingerTone</span></a><a href="index.html">返回首页</a></header>
+<main class="tool">
+<h1>标准调音器</h1>
+<p>标准调弦 · A4 = 440 Hz。先选琴弦，再轻拨对应空弦。</p>
+<section class="panel">
+<div id="strings" class="row"></div>
+<div><p id="ref"></p><h2 class="display" id="target"></h2></div>
+<div style="width:min(100%,480px)"><div class="rail"><i id="marker"></i></div><div class="row muted" style="justify-content:space-between"><span>偏低 −50</span><span>音准</span><span>+50 偏高</span></div></div>
+<div class="readout" id="result" role="status">等待拨弦</div>
+<div class="row"><button id="listen">听标准音</button><button class="primary" id="mic">开启麦克风</button></div>
+<p class="muted" id="info">每次只拨一根弦，其他弦轻轻止音。读数会保留至下一次识别。</p>
+<style>.rail{margin:12px 0;position:relative;height:34px;background:repeating-linear-gradient(90deg,#bfcee2 0 1px,transparent 1px 5%),linear-gradient(90deg,#eef4ff 45%,#a7edd6 45% 55%,#eef4ff 55%);border-radius:7px}.rail i{position:absolute;top:-7px;height:48px;width:4px;background:#205ade;border-radius:8px;left:50%;transition:left .15s;display:none}</style>
+</section>
+</main>
+<script src="music.js"></script><script src="audio.js"></script><script src="tuner.js"></script></html>

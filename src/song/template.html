@@ -1,0 +1,62 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>晴天 · 指弹练习室</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#152c46;font:16px/1.5 system-ui,"Microsoft YaHei",sans-serif;--green:#007862;--blue:#245ee9}button,select,input{font:inherit;cursor:pointer;color:inherit;accent-color:var(--blue)}button,select{border:1px solid #dbe3ed;border-radius:10px;background:white;padding:9px 13px;font-weight:550;font-size:14px;white-space:nowrap}button:hover,select:hover{background:#eaf2ff}button:focus-visible,[tabindex]:focus-visible{outline:3px solid #68b3ff}button.on{background:#e3f8f2;color:#00735d;border-color:#83cbbb}h1,h2,p{margin:0}main{width:min(1120px,94%);margin:auto;padding-bottom:calc(var(--dock,160px) + 50px)}
+header,.row,nav,.tools,.controls,.playback,.line,.settings{display:flex;align-items:center;gap:10px}header,.row,.line{justify-content:space-between}
+header{height:75px}header strong{display:flex;align-items:center;gap:10px;font-size:19px;letter-spacing:1px}header svg{width:36px}
+.hero{background:#153b6f;color:white;border-radius:20px;position:relative;overflow:hidden;padding:23px 30px}.hero svg{position:absolute;right:0;top:0;height:100%;width:64%}.hero div{position:relative}.hero h1{font-size:36px;letter-spacing:4px}.hero p{font-size:14px;color:#dbedff;letter-spacing:1px}
+.row{margin:23px 0 12px;flex-wrap:wrap}h2{font-size:19px}small{font-size:13px;font-weight:500;color:#5c7088;margin-left:8px}.tools{flex-wrap:wrap;gap:6px}.tools button{padding:7px 12px}
+section{display:grid;grid-template-columns:repeat(2,1fr);background:white;padding:12px;gap:10px;border:1px solid #e1e8ef;border-radius:18px;box-shadow:0 4px 12px #21325105}
+article{min-width:0;border:2px solid transparent;border-radius:11px;cursor:pointer;padding:4px 6px;background:#fff;--paper:white}
+article:hover{border-color:#c4d8f9}article.current{background:#fff6d9;--paper:#fff6d9;border-color:#f6cf6e}article.selected{border-color:#10a48b}article.pending{border-style:dashed;border-color:#245ee9}article svg{display:block;width:100%;max-height:29vh;min-height:175px;overflow:visible}
+article path{fill:none;stroke:#20374b}article .string{stroke:#6f7d8f;stroke-width:1.1}
+text{fill:#122941;text-anchor:middle;font-size:16px;font-weight:bold}.num{font-size:19px}.ordinal{fill:#71849b;font-size:15px}.disc{fill:var(--paper)}.hit .disc{fill:#e65318}.hit .num,.finger{fill:#fff}.box{fill:transparent}.ring .box,[data-chord]:hover .box{fill:#d9f5eb;stroke:#009578;stroke-width:1.6}.ring .name,.tech{fill:var(--green)}[data-chord] circle{fill:#007862}.finger{font-size:9px}.open{font-size:11px}.tech{font-size:14px}
+footer{position:fixed;bottom:0;left:0;right:0;background:#fff;box-shadow:0 -5px 25px #18345212;padding:12px 3% calc(13px + env(safe-area-inset-bottom));border-top:1px solid #dde6ef}
+.line,.controls{max-width:1120px;margin:auto}.line{font-size:14px;color:#52657a;gap:16px;margin-bottom:8px}#state{color:var(--green);font-weight:bold}#time{font-variant-numeric:tabular-nums}.track{flex:1;display:flex;gap:3px} .track i{background:#e7edf4;height:6px;flex:1;border-radius:3px;overflow:hidden}.track b{display:block;height:100%;background:#2867eb} .controls{justify-content:space-between;flex-wrap:wrap}.playback{gap:6px}.playback button{display:grid;place-items:center;border:0;background:#f0f4fa;border-radius:50%;width:42px;height:42px;padding:0}.playback #toggle{width:54px;height:54px;background:var(--blue);color:white}.playback svg{width:22px;height:22px;fill:currentColor}.playback button:hover{filter:brightness(.94)}
+.settings{flex-wrap:wrap;gap:8px}label{display:flex;align-items:center;gap:6px;font-size:14px;color:#52657a}select{padding:9px 28px 9px 10px;color:#162c46;appearance:none;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23475869' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 9px center}
+input{width:86px}#notice{display:flex;align-items:center;gap:8px;justify-content:center;background:#123c59;color:white;padding:8px 12px;position:fixed;bottom:calc(var(--dock,160px) + 5px);left:50%;transform:translateX(-50%);border-radius:12px;width:max-content;max-width:96%;font-size:14px}#notice button{padding:4px 9px;color:#173559}
+dialog{border:0;border-radius:18px;width:min(450px,94vw);padding:25px;color:inherit}dialog p{margin:15px 0;color:#455c73}dialog::backdrop{background:#11233766}dialog input{flex:1}.tips{margin-top:16px;color:#51667b;font-size:14px} [hidden]{display:none!important}
+@media(max-width:1000px){.settings label span{display:none}.settings{gap:5px}.playback button{width:36px;height:36px}.playback #toggle{width:46px;height:46px}.controls{justify-content:center}}
+@media(max-width:760px){section{grid-template-columns:1fr;padding:5px;gap:3px}article{padding:3px}article svg{max-height:none;min-height:0}header{height:60px}header strong{font-size:16px}header svg{width:28px}.hero{padding:16px}.hero h1{font-size:30px}.hero p{font-size:12px;letter-spacing:0}.hero svg{width:53%}.line{gap:7px;font-size:13px}.controls{gap:7px}.settings{justify-content:center;width:100%}.settings select{padding:8px 22px 8px 7px;font-size:13px;background-position:right 6px center}.settings input{width:62px}.row{margin:18px 0 9px}.playback{gap:9px}.playback button{width:39px;height:39px}footer{padding:9px 2% calc(9px + env(safe-area-inset-bottom))}.tools button{font-size:13px;padding:7px 9px}#repeat,#choose{padding:9px}.line .track{gap:1px}#where{white-space:nowrap}}
+@media(max-height:510px){.hero{display:none}footer{padding:4px}.line{margin-bottom:2px}.controls{gap:2px}article svg{min-height:145px}.playback #toggle{height:37px;width:37px}.settings input{width:48px}}
+#jump{font-size:13px;padding:4px 24px 4px 8px}#notice button.on{background:#c0f4df}
+#notice{z-index:3}#message{min-width:0}#time{white-space:nowrap}
+[data-event].chosen .disc{fill:#acead9}[data-event].chosen.hit .disc{fill:#e65318}
+[data-event].chosen .zone{fill:#14ac8721}
+article .zone{pointer-events:all}
+.picking [data-event]:hover .zone{fill:#245ee921}
+header nav{gap:6px}#awake{font-size:13px}#awake:disabled{cursor:default;color:#64748b}
+@media(max-width:760px){.track{display:none}.line{gap:4px}#notice{font-size:12px;gap:5px}#notice button{font-size:13px}#time{font-size:11px}header button{font-size:13px;padding:7px}header strong{gap:5px}}
+@media(max-width:460px){#time{display:none}.controls{column-gap:8px}.playback{gap:5px}.controls nav{gap:5px}#repeat,#choose{font-size:13px;padding:8px 7px}.settings{gap:4px}.settings input{width:44px}}
+@media(max-width:385px){.playback button{width:33px;height:33px}.playback #toggle{width:40px;height:40px}.settings input,.settings label:last-child{display:none}header svg{width:22px}}
+</style>
+<main><header><a href="index.html" style="display:flex;align-items:center;gap:5px;text-decoration:none;font-weight:700;color:#214373"><span style="color:#245ee9;font-size:20px">指尖</span> 首页</a><nav><button id="awake" hidden>屏幕常亮</button><button id="help">读谱与同步</button></nav></header>
+<div class="hero"><svg viewBox="0 0 690 130" preserveAspectRatio="xMaxYMid slice"><defs><linearGradient id="sky"><stop stop-color="#153b6f"/><stop offset="1" stop-color="#64b8f4"/></linearGradient></defs><path fill="url(#sky)" d="M0 0h690v130H0z"/><circle cx="534" cy="69" r="45" fill="#ffe299"/><g fill="#fff" opacity=".78"><path d="M364 52h130q-7-12-26-10a28 28 0 0 0-54-4q-36-6-50 14M580 71h110V33q-33-4-43 21-18-10-35 7-22 1-32 10"/></g><path fill="#4589cf" d="M73 140Q300 80 455 99T690 80V140"/><path fill="#2360a6" d="M160 140Q330 69 478 111T690 98V140"/><path fill="#123863" d="M240 140Q425 85 524 117T690 109V140"/><path d="M325 31q7 0 10 6 3-7 10-7m-42 16q6 1 8 5 2-5 7-5" stroke="white" fill="none" stroke-width="2"/></svg><div><h1>晴天</h1><p>周杰伦　/　指弹版　·　67 小节</p></div></div>
+<div class="row" style="justify-content:flex-start">
+<input hidden id="trackFile" type="file" accept="audio/*,video/mp4,.html,.htm">
+<button id="load">载入本地原声</button><button id="useSynth">改用合成音</button>
+<button id="useOriginal" hidden>恢复原声</button>
+<span id="trackName" style="color:#52657a;overflow-wrap:anywhere">教学原声</span></div>
+<p style="font-size:14px;color:#52657a">可选择之前的《晴天》全曲跟练版 HTML 或同版约 4:07 的音视频，只在本机读取。</p>
+<div class="row"><h2>前奏<small>01 – 04</small></h2><nav class="tools"><button id="all">从头播放</button><button id="intro">循环前奏</button><button id="verse">循环主歌 5–8</button></nav></div>
+<section id="first"></section>
+<div id="second"></div>
+<p class="tips">小节内点击起播，点和弦图从换手处听。圆点内是左手指号，六线谱数字是品位。H 击弦，P 勾弦，S 滑音。</p>
+</main>
+<div id="notice" hidden><button id="unit">按音选</button><span id="message"></span><button id="back" hidden>回到当前</button><button id="clear">清除</button></div>
+<footer><div class="line"><span id="state">就绪</span><span id="where"></span><select id="jump" aria-label="段落导航"></select><span class="track"></span><span id="time"></span></div>
+<div class="controls"><div class="playback"><button id="prev" aria-label="上一小节"><svg viewBox="0 0 24 24"><path d="M4 5h3v14H4zM20 4v16L8 12z"/></svg></button><button id="toggle" aria-label="播放"></button><button id="next" aria-label="下一小节"><svg viewBox="0 0 24 24"><path d="M17 5h3v14h-3zM4 4l12 8-12 8z"/></svg></button><button id="again" aria-label="重播本节"><svg viewBox="0 0 24 24"><path d="M4 5v6h6M4 11a8 8 0 1 1 1 6" fill="none" stroke="currentColor" stroke-width="2.3"/></svg></button></div>
+<nav><button id="choose">选段</button><button id="repeat">循环关</button></nav>
+<div class="settings"><label><span>模式</span><select id="mode" aria-label="模式"><option value="listen">示范播放</option><option value="follow">轻声跟弹</option><option value="silent">静音自练</option><option value="alternate">听弹交替</option></select></label>
+<label><span>速度</span><select id="rate" aria-label="速度"><option>0.5×</option><option>0.6×</option><option>0.7×</option><option>0.8×</option><option>0.9×</option><option selected>1.0×</option></select></label>
+<label><span>间隔</span><select id="gap" aria-label="间隔"><option value="0">无间隔</option><option value="beat">预备四拍</option><option value="2">等 2 秒</option><option value="5">等 5 秒</option></select></label>
+<label>♫<input aria-label="音量" id="volume" type="range" value="80"></label></div></div></footer>
+<dialog><div class="row"><h2>读谱与同步</h2><button id="close">完成</button></div>
+<p>和弦图左起六弦到一弦。1 食指，2 中指，3 无名指，4 小指。○ 空弦，× 暂不按。和弦名是参考，绿色只提示起手，后续按下方的谱弹。</p>
+<p>点「选段」，点一下第 5 小节就能按播放循环这一节。继续点 6、7 可扩展到第 5–7 小节。再次点选区两端可缩短，不能跳选。按播放或空格直接开始，「完成」只保存选区。</p>
+<p>只练几个音？点「选段」→「按音选」，点谱中一个数字就可循环这一音；再点末音，自动连选中间所有音，可跨小节。H 击弦，P 勾弦，S 滑音，练这些技巧时建议从前一个音开始。</p>
+<p>听弹交替会自动循环，先听示范，再静音轮到你弹。</p>
+<p>空格 播放 / 暂停　← → 切换小节<br>R 重播本节　Esc 取消选段或清除循环</p>
+<h2>高亮延迟</h2><p>时间点已按教学版原声校准。若耳机里声音比高亮晚，向右调大；反之向左调。仅改变显示，不改变录音。</p>
+<label><input type="range" min="-400" max="600" step="10" value="0" id="offset"><output id="ms">0 ms</output><button id="reset">归零</button></label></dialog>
+__AUDIO__
+<script>__CODE__</script></html>

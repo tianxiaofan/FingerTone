@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>节拍器 · 指尖 FingerTone</title>
+<link rel="stylesheet" href="base.css">
+<header><a class="brand" href="index.html" aria-label="指尖首页"><svg viewBox="0 0 48 48" width="42" aria-hidden="true"><path fill="#2861e5" d="M4 9Q19 -1 39 6C52 10 40 35 28 44C17 52-6 16 4 9"/><path fill="none" stroke="white" stroke-width="3.1" stroke-linecap="round" d="M11 19v5m6-10v14m6-18v23m6-17v11m6-10v5"/></svg>指尖 <span>FingerTone</span></a><a href="index.html">返回首页</a></header>
+<main class="tool">
+<h1>节拍器</h1>
+<p>先选拍号，再调速度。每小节第一拍会有重音。</p>
+<section class="panel">
+<div class="row"><button id="down" aria-label="减速">−</button><div><div class="display" id="bpm"></div><p>BPM</p></div><button id="up" aria-label="加速">＋</button></div>
+<input aria-label="每分钟拍数" type="range" min="30" max="220" style="width:min(100%,440px)" id="slider">
+<div class="row" id="lights" aria-hidden="true"></div>
+<div class="row"><select id="meter" aria-label="拍号"><option>2/4</option><option>3/4</option><option selected>4/4</option><option>6/8</option></select><button id="tap">点按测速</button><button id="start" class="primary">开始</button></div>
+<p id="unit" class="muted"></p>
+<style>#lights i{width:27px;height:27px;background:#e3edfa;border-radius:50%}#lights .lit{background:#3165eb}#lights .lit:first-child{background:#ff894e}</style>
+</section>
+</main>
+<script src="music.js"></script><script src="audio.js"></script><script src="metro.js"></script></html>

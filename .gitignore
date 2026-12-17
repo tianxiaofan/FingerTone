@@ -1,0 +1,16 @@
+.openai/
+.superpowers/
+*.raw
+*.mp4
+*.mp3
+*.wav
+*.m4a
+.env*
+.DS_Store
+dist/qa.html
+node_modules/
+.wrangler/
+.dev.vars*
+*.bundle
+*.zip
+private/
