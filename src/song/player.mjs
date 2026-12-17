@@ -206,7 +206,7 @@ function buttons(){
   })
   ui.repeat.textContent='选音循环'
  }
- ui.notice.hidden=!(pick||browse||m.range)
+ ui.notice.hidden=!(pick||m.range)
  ui.clear.hidden=!(pick||m.range)
  ui.clear.textContent=pick?'取消':'清除'
  ui.back.hidden=!browse

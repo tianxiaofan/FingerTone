@@ -28,6 +28,15 @@ header nav{gap:6px}#awake{font-size:13px}#awake:disabled{cursor:default;color:#6
 @media(max-width:760px){.track{display:none}.line{gap:4px}#notice{font-size:12px;gap:5px}#notice button{font-size:13px}#time{font-size:11px}header button{font-size:13px;padding:7px}header strong{gap:5px}}
 @media(max-width:460px){#time{display:none}.controls{column-gap:8px}.playback{gap:5px}.controls nav{gap:5px}#repeat,#choose{font-size:13px;padding:8px 7px}.settings{gap:4px}.settings input{width:44px}}
 @media(max-width:385px){.playback button{width:33px;height:33px}.playback #toggle{width:40px;height:40px}.settings input,.settings label:last-child{display:none}header svg{width:22px}}
+#back{display:inline-flex;align-items:center;justify-content:center;gap:5px;background:var(--blue);border:0;color:#fff;min-height:36px;padding:6px 12px;border-radius:10px}
+#back:hover{background:#174bc3}
+#back svg{width:16px;height:16px}
+@media(max-width:760px){
+ .line{flex-wrap:wrap}
+ #back{font-size:13px;padding:6px 9px;min-height:40px}
+ #jump{min-width:0;max-width:30vw}
+}
+@media(max-width:540px){#back:not([hidden])~#time{display:none}}
 </style>
 <main><header><a href="index.html" style="display:flex;align-items:center;gap:5px;text-decoration:none;font-weight:700;color:#214373"><span style="color:#245ee9;font-size:20px">指尖</span> 首页</a><nav><button id="awake" hidden>屏幕常亮</button><button id="help">读谱与同步</button></nav></header>
 <div class="hero"><svg viewBox="0 0 690 130" preserveAspectRatio="xMaxYMid slice"><defs><linearGradient id="sky"><stop stop-color="#153b6f"/><stop offset="1" stop-color="#64b8f4"/></linearGradient></defs><path fill="url(#sky)" d="M0 0h690v130H0z"/><circle cx="534" cy="69" r="45" fill="#ffe299"/><g fill="#fff" opacity=".78"><path d="M364 52h130q-7-12-26-10a28 28 0 0 0-54-4q-36-6-50 14M580 71h110V33q-33-4-43 21-18-10-35 7-22 1-32 10"/></g><path fill="#4589cf" d="M73 140Q300 80 455 99T690 80V140"/><path fill="#2360a6" d="M160 140Q330 69 478 111T690 98V140"/><path fill="#123863" d="M240 140Q425 85 524 117T690 109V140"/><path d="M325 31q7 0 10 6 3-7 10-7m-42 16q6 1 8 5 2-5 7-5" stroke="white" fill="none" stroke-width="2"/></svg><div><h1>晴天</h1><p>周杰伦　/　指弹版　·　67 小节</p></div></div>
@@ -42,8 +51,10 @@ header nav{gap:6px}#awake{font-size:13px}#awake:disabled{cursor:default;color:#6
 <div id="second"></div>
 <p class="tips">小节内点击起播，点和弦图从换手处听。圆点内是左手指号，六线谱数字是品位。H 击弦，P 勾弦，S 滑音。</p>
 </main>
-<div id="notice" hidden><button id="unit">按音选</button><span id="message"></span><button id="back" hidden>回到当前</button><button id="clear">清除</button></div>
-<footer><div class="line"><span id="state">就绪</span><span id="where"></span><select id="jump" aria-label="段落导航"></select><span class="track"></span><span id="time"></span></div>
+<div id="notice" hidden><button id="unit">按音选</button><span id="message"></span><button id="clear">清除</button></div>
+<footer><div class="line"><span id="state">就绪</span><span id="where"></span><select id="jump" aria-label="段落导航"></select>
+<button id="back" hidden title="回到正在播放的小节并恢复自动跟随"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg>回到当前</button>
+<span class="track"></span><span id="time"></span></div>
 <div class="controls"><div class="playback"><button id="prev" aria-label="上一小节"><svg viewBox="0 0 24 24"><path d="M4 5h3v14H4zM20 4v16L8 12z"/></svg></button><button id="toggle" aria-label="播放"></button><button id="next" aria-label="下一小节"><svg viewBox="0 0 24 24"><path d="M17 5h3v14h-3zM4 4l12 8-12 8z"/></svg></button><button id="again" aria-label="重播本节"><svg viewBox="0 0 24 24"><path d="M4 5v6h6M4 11a8 8 0 1 1 1 6" fill="none" stroke="currentColor" stroke-width="2.3"/></svg></button></div>
 <nav><button id="choose">选段</button><button id="repeat">循环关</button></nav>
 <div class="settings"><label><span>模式</span><select id="mode" aria-label="模式"><option value="listen">示范播放</option><option value="follow">轻声跟弹</option><option value="silent">静音自练</option><option value="alternate">听弹交替</option></select></label>
@@ -660,7 +671,7 @@ function buttons(){
   })
   ui.repeat.textContent='选音循环'
  }
- ui.notice.hidden=!(pick||browse||m.range)
+ ui.notice.hidden=!(pick||m.range)
  ui.clear.hidden=!(pick||m.range)
  ui.clear.textContent=pick?'取消':'清除'
  ui.back.hidden=!browse
