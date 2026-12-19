@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>指尖 FingerTone · 吉他练习室</title>
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="home.css">
+<header><a class="brand" href="index.html" aria-label="指尖首页"><svg viewBox="0 0 48 48" width="42" aria-hidden="true"><path fill="#2861e5" d="M4 9Q19 -1 39 6C52 10 40 35 28 44C17 52-6 16 4 9"/><path fill="none" stroke="white" stroke-width="3.1" stroke-linecap="round" d="M11 19v5m6-10v14m6-18v23m6-17v11m6-10v5"/></svg>指尖 <span>FingerTone</span></a><nav><a href="#songs">指弹曲库</a><a href="#practice">基础练习</a><a href="#tools">实用工具</a></nav></header>
+<main>
+<section id="songs">
+__LIBRARY__
+</section>
+<div class="groups">
+<section id="practice"><h2>基础练习</h2><a class="entry" href="notes.html"><svg style="background:#eaf2ff" viewBox="-9 -9 94 94" aria-hidden="true"><g transform="rotate(-10 40 40)"><path d="M32 49V20l31-6v28" stroke="#2b57bc" stroke-width="5" fill="none"/><path d="M30 21l35-7v10l-35 7Z" fill="#5385ff"/><ellipse cx="23" cy="52" rx="12" ry="9" fill="#356cec"/><ellipse cx="54" cy="46" rx="12" ry="9" fill="#356cec"/></g><path d="M12 20l2-7 3 7 6 2-6 2-3 6-2-6-6-2Z" fill="#ffae4b"/></svg><div><h3>随机识音</h3><p>看唱名，在指板上找音</p></div></a>
+<a class="entry" href="scales.html"><svg style="background:#e2f7ef" viewBox="-9 -9 94 94" aria-hidden="true"><g transform="rotate(12 38 38)"><rect x="14" y="9" width="48" height="59" rx="7" fill="#198981"/><rect x="14" y="6" width="48" height="57" rx="7" fill="#44b9a3"/><path stroke="#c3ffed" stroke-width="1.9" d="M21 12v46m11-46v46m12-46v46m11-46v46M16 22h44M16 35h44M16 49h44"/><g fill="white"><circle cx="32" cy="28" r="5"/><circle cx="44" cy="42" r="5"/><circle cx="55" cy="16" r="5"/></g><circle cx="21" cy="55" r="5" fill="#ffe3a0"/></g></svg><div><h3>大调指板</h3><p>切换 12 个调，点弦试听</p></div></a></section>
+<section id="tools"><h2>实用工具</h2><a class="entry" href="metro.html"><svg style="background:#fff0dc" viewBox="-9 -9 94 94" aria-hidden="true"><path d="M31 8h15l18 53H13Z" fill="#ffae52"/><path d="M46 8l18 53H49Z" fill="#ea792e"/><path d="M38 18v38m-8-27h12m-14 7h16m-17 8h18" stroke="#fff8dc" stroke-width="3"/><rect x="10" y="58" width="57" height="9" rx="3" fill="#a64721"/><path d="M37 55L13 16" stroke="#693334" stroke-width="4" stroke-linecap="round"/><path d="M14 28l9-6 6 9-9 6Z" fill="#693334"/></svg><div><h3>节拍器</h3><p>调节速度，练稳节奏</p></div></a>
+<a class="entry" href="tuner.html"><svg style="background:#f0ebff" viewBox="-9 -9 94 94" aria-hidden="true"><rect x="33" y="41" width="12" height="27" rx="4" fill="#6043b7"/><g transform="rotate(-6 38 30)"><rect x="6" y="12" width="65" height="43" rx="10" fill="#6247bb"/><rect x="6" y="9" width="65" height="42" rx="10" fill="#9271e6"/><rect x="12" y="15" width="53" height="29" rx="6" fill="#322869"/><path d="M20 34q18-23 37 0" fill="none" stroke="#e4ccff" stroke-width="3" stroke-dasharray="2 3"/><path d="M38 38l5-17" stroke="#71f6ca" stroke-width="3"/><circle cx="38" cy="38" r="3" fill="#71f6ca"/></g></svg><div><h3>吉他调音器</h3><p>六弦标准调音，实时测音</p></div></a></section>
+</div>
+</main>
+<footer>指尖 FingerTone <span>·</span> 让音乐，从指尖流淌。</footer>
+<script>
+window.addEventListener('pageshow',()=>{
+ for(const b of document.querySelectorAll('[data-song]')){
+  try{
+   const v=JSON.parse(localStorage.getItem('ft:score:'+b.dataset.song))
+   b.textContent=v?.range?'继续练习 · 第 '+v.range[0]+' 节':'开始跟练'
+  }catch{}
+ }
+})
+</script>
+</html>

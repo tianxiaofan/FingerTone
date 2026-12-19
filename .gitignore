@@ -14,3 +14,5 @@ node_modules/
 *.bundle
 *.zip
 private/
+*.pcm
+/notes

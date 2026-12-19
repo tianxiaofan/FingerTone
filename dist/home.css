@@ -42,3 +42,4 @@ footer span{padding:0 .5em}
  .hero a{font-size:.9rem;padding:11px 12px}
 }
 @media(prefers-reduced-motion:reduce){.entry:hover{transform:none}}
+.song{margin-top:16px;justify-content:space-between}.song span{font-size:14px;color:var(--blue);text-align:right}

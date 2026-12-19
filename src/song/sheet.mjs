@@ -1,7 +1,8 @@
-import {locate} from './score.mjs'
+const escapeLabel=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const seq=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
 function grid([name,frets,fingers],x,k){
- const rows=Math.max(3,...[...frets].map(f=>+f||0)),step=rows===5?10:12
+ name=escapeLabel(name)
+ const rows=Math.max(3,...[...frets].map(f=>+f||0)),step=Math.min(12,52/rows)
  return `<g data-chord="${k}" transform="translate(${Math.min(411,Math.max(48,x))} 0)" role="button" tabindex="0" aria-label="从 ${name} 开始"><rect x="-38" y="3" width="76" height="98" rx="9" class="box"/><text y="21" class="name">${name}</text>
  ${seq(rows+1,i=>`<path d="M-25 ${41+i*step}h50" stroke-width="${i?1:2}"/>`)}
  ${seq(6,i=>{
@@ -15,7 +16,7 @@ export function render(bars,offset=0){
  j+=offset
  const dx=404/events.length,X=i=>34+dx*i
  let beams='',i=0,n=0
- for(let beat=0;beat<4;beat++){
+ for(let beat=0;beat<events.reduce((n,e)=>n+e.units,0)/4;beat++){
   let a=i
   while(i<events.length&&n<4*(beat+1))n+=events[i++].units
   if(a===i)continue
@@ -33,6 +34,7 @@ export function render(bars,offset=0){
  ${seq(6,i=>`<path class="string" d="M6 ${120+15*i}H442" />`)}
  <path d="M6 120v75M442 120v75" stroke-width="1.7"/>${beams}
  ${events.map(({notes,technique,units},k)=>{
+ if(!notes.length)return `<g data-event="${k}"><text x="${X(k)}" y="160">休</text></g>`
  let x=X(k),y=120+(notes[0][0]-1)*15
  return `<g data-event="${k}"><rect x="${x-dx/2}" y="112" width="${dx}" height="118" fill="transparent" class="zone"/><path d="M${x} ${Math.max(...notes.map(n=>105+15*n[0]))+10}V225" stroke-width="1.6"/>
  ${units===3||units===6?'<circle cx="'+(x+8)+'" cy="212" r="2.4"/>':''}
@@ -43,10 +45,8 @@ export function render(bars,offset=0){
  }).join('')
 }
 let last,lit
-export function activeNote(t,count){return !count&&t>=locate(t).time}
-export function paint(t,count){
- let e=locate(t)
- const active=activeNote(t,count)
+export function paint(e,count){
+ const active=!count
  if(last!==e||lit!==active){
   document.querySelectorAll('.current,.ring,.hit').forEach(x=>x.classList.remove('current','ring','hit'))
   let el=document.querySelector('[data-bar="'+e.bar+'"]')
